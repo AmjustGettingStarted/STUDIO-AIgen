@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f5f5f5;
+  --foreground: #09090b;
+  --card-bg: #ffffff;
+  --muted: #71717a;
+  --card-shadow:
+    0px 0.7px 0.7px -0.67px rgba(0,0,0,0.08),
+    0px 1.8px 1.8px -1.33px rgba(0,0,0,0.08),
+    0px 3.6px 3.6px -2px rgba(0,0,0,0.07),
+    0px 6.9px 6.9px -2.67px rgba(0,0,0,0.07),
+    0px 13.6px 13.6px -3.33px rgba(0,0,0,0.05),
+    0px 30px 30px -4px rgba(0,0,0,0.02),
+    inset 0px 3px 1px 0px rgba(255,255,255,1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.card-surface {
+  background: var(--card-bg);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.card-surface-nested {
+  background: var(--background);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+}
+
+.scroll-animation { height: 400vh; }
+@media (max-width: 1024px) { .scroll-animation { height: 350vh !important; } }
+@media (max-width: 768px)  { .scroll-animation { height: 300vh !important; } }
+
+.cpu-architecture {
+  offset-anchor: 10px 0px;
+  animation: cpu-path-animation;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.75, -0.01, 0, 0.99);
+}
+.cpu-line-1 { offset-path: path("M 10 20 h 79.5 q 5 0 5 5 v 30"); animation-duration: 5s; animation-delay: 1s; }
+.cpu-line-2 { offset-path: path("M 10 70 h 79.5 q 5 0 5 -5 v -30"); animation-duration: 5s; animation-delay: 2s; }
+.cpu-line-3 { offset-path: path("M 190 20 h -79.5 q -5 0 -5 5 v 30"); animation-duration: 5s; animation-delay: 0.5s; }
+.cpu-line-4 { offset-path: path("M 190 70 h -79.5 q -5 0 -5 -5 v -30"); animation-duration: 5s; animation-delay: 1.5s; }
+.cpu-line-5 { offset-path: path("M 60 0 v 19.5 q 0 5 5 5 h 30"); animation-duration: 5s; animation-delay: 0.2s; }
+.cpu-line-6 { offset-path: path("M 100 0 v 24.5"); animation-duration: 5s; animation-delay: 2.5s; }
+.cpu-line-7 { offset-path: path("M 140 0 v 19.5 q 0 5 -5 5 h -30"); animation-duration: 5s; animation-delay: 1.2s; }
+.cpu-line-8 { offset-path: path("M 60 90 v -19.5 q 0 -5 5 -5 h 30"); animation-duration: 5s; animation-delay: 3s; }
+.cpu-line-9 { offset-path: path("M 100 90 v -24.5"); animation-duration: 5s; animation-delay: 0.8s; }
+.cpu-line-10 { offset-path: path("M 140 90 v -19.5 q 0 -5 -5 -5 h -30"); animation-duration: 5s; animation-delay: 2.2s; }
+
+@keyframes cpu-path-animation {
+  0%   { offset-distance: 0%; opacity: 1; }
+  90%  { offset-distance: 100%; opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
